@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DeepVerse · Deepanshu Samota</title>
+<link rel="stylesheet" href="sky.css">
+<header><strong><i>✦</i> DeepVerse</strong><a href="https://github.com/Deepanshusamota07">@Deepanshusamota07 →</a></header>
+<canvas aria-label="Orbit map. Drag to rotate, scroll to zoom, or use the repository menu."></canvas>
+<main>
+<small>01 &nbsp; / &nbsp; GITHUB ATLAS</small>
+<h1>Commit<br><em>Constellation</em></h1>
+<div id="count"></div>
+<p>Each planet is a public repository. Each bright star in its orbit marks a commit.</p>
+<button id="guide">Map key &nbsp; ⓘ</button>
+</main>
+<aside>
+<div class="row"><small id="number"></small><button id="prev" aria-label="Previous repository">←</button><button id="next" aria-label="Next repository">→</button></div>
+<select aria-label="Select repository"></select>
+<div id="meta"></div>
+<p id="description"></p>
+<a id="openRepo">View on GitHub &nbsp; →</a>
+</aside>
+<nav><button id="motion">Pause</button><button id="minus" aria-label="Zoom out">−</button><button id="plus" aria-label="Zoom in">+</button><button id="reset">Reset</button></nav>
+<footer>Drag to rotate &nbsp; · &nbsp; Scroll to zoom &nbsp; · &nbsp; Select a planet</footer>
+<dialog><button id="closeHelp">Close ×</button><h2>Map key</h2>
+<p>Planet colors show the primary language. Larger planets have more commits. The central sun is the profile’s anchor.</p>
+<div id="legend"></div>
+<p>Bright points connected around each planet represent up to 100 recent default-branch commits, including collaborators. Faint background stars are decorative.</p>
+<p>Choose a planet or use the menu. Arrow keys cycle repositories. Drag in either direction to change the viewing angle.</p>
+<small id="status">Saved GitHub data</small></dialog>
+<script src="snapshot.js"></script><script src="atlas.js"></script>
+</html>
