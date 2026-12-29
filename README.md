@@ -2,6 +2,8 @@
 
 I’m studying Computer Science and Engineering at **Bennett University**. I build Linux tools in Bash and turn my GitHub activity into little worlds you can explore.
 
+[![LeetCode](./badges/leetcode-badge.svg)](https://leetcode.com/u/deepanshu_sm07/) [![LinkedIn](./badges/linkedin-badge.svg)](https://www.linkedin.com/in/deepanshusamota07/) [![Instagram](./badges/instagram-badge.svg)](https://www.instagram.com/deepanshu_sm07/)
+
 ### ✦ [Launch DeepVerse →](https://deepanshusamota07.github.io/Deepanshusamota07/)
 
 [DeepVerse source](docs/index.html) · Explore my public repositories as planets. Drag to rotate the map, zoom in, and select a planet to see its commit stars and open the code.
