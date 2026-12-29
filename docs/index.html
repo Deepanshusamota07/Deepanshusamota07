@@ -3,7 +3,51 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>DeepVerse · Deepanshu Samota</title>
-<link rel="stylesheet" href="sky.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#f3f5ff;background:#050713;font:15px/1.5 system-ui;overflow:hidden}
+canvas{position:fixed;inset:0;touch-action:none;cursor:grab;width:100%;height:100%}
+header,main,aside,nav,footer{position:fixed;z-index:1}
+header,.row,nav{display:flex;align-items:center;gap:8px}
+header{top:0;left:4%;width:92%;height:78px;justify-content:space-between;border-bottom:1px solid #ffffff1a}
+strong{font-size:21px;letter-spacing:-1px}
+i{color:#bbafff;font-size:28px;font-style:normal}
+a{text-decoration:none;color:#dce0ff;font-weight:550;font-size:14px}
+main,aside{left:4%;width:295px}
+main{top:15%}
+small,footer,#meta,#count{font:12px/1.6 monospace;letter-spacing:.4px;color:#aaaadc}
+small{color:#78e3d3;letter-spacing:1.5px}
+h1{font-size:clamp(34px,4.2vw,76px);line-height:1.02;letter-spacing:-.06em;margin:16px 0}
+em{font-family:Georgia;font-weight:400;color:#c6b4ff}
+p{color:#b6bfd6;margin:12px 0}
+button,select,aside,dialog{color:inherit;background:#10152ae8;border:1px solid #a5adff38;border-radius:12px}
+button,select{cursor:pointer;padding:9px 13px;font:inherit;font-size:14px}
+button:hover,button:focus-visible{background:#32345c}
+aside{bottom:6%;padding:20px;border-radius:20px;box-shadow:0 12px 48px #03051188}
+.row small{margin-right:auto}
+select{width:100%;font-size:21px;font-weight:bold;border:none;background:transparent;padding:8px 0}
+option{background:#11162b}
+#description{font-size:14px;max-height:65px;overflow:auto}
+#openRepo{display:block;text-align:center;padding:10px;background:#c3b4ff;color:#141129;border-radius:10px}
+#openRepo:hover{background:white}
+nav{right:4%;bottom:6%}
+footer{bottom:7%;left:37%;pointer-events:none}
+dialog{max-width:min(420px,92%);padding:25px;color:white;background:#10152a}
+dialog::backdrop{background:#020312bc}
+#closeHelp{float:right}
+@media(max-width:1050px),(max-height:725px){footer,main p{display:none}main{top:90px}aside{bottom:20px;padding:14px}nav{bottom:20px}}
+@media(max-width:760px){
+body{overflow:auto;min-height:690px}header,main,aside,nav,canvas{position:absolute}
+header{height:54px}header a{font-size:11px}strong{font-size:17px}
+main{top:62px;width:92%}main small{display:none}h1{font-size:27px;margin:0 0 4px}br{display:none}em{margin-left:7px}
+#guide{position:absolute;right:0;top:33px;font-size:11px;padding:4px}
+canvas{height:max(690px,100svh)}
+aside{top:calc(max(690px,100svh) - 208px);width:92%;bottom:auto;padding:10px 15px}
+nav{top:calc(max(690px,100svh) - 255px);bottom:auto;right:50%;transform:translateX(50%)}
+button{padding:6px 11px}select{font-size:18px;padding:2px 0}
+#description{margin:6px 0;max-height:40px;font-size:13px}#openRepo{padding:7px}}
+@media(min-width:761px) and (max-height:610px){main{top:50px}header{height:44px}main small,main h1{display:none}aside{bottom:8px}#description{display:none}}
+</style>
 <header><strong><i>✦</i> DeepVerse</strong><a href="https://github.com/Deepanshusamota07">@Deepanshusamota07 →</a></header>
 <canvas aria-label="Orbit map. Drag to rotate, scroll to zoom, or use the repository menu."></canvas>
 <main>
@@ -28,5 +72,200 @@
 <p>Bright points connected around each planet represent up to 100 recent default-branch commits, including collaborators. Faint background stars are decorative.</p>
 <p>Choose a planet or use the menu. Arrow keys cycle repositories. Drag in either direction to change the viewing angle.</p>
 <small id="status">Saved GitHub data</small></dialog>
-<script src="snapshot.js"></script><script src="atlas.js"></script>
+
+<script>
+const snapshot=[["Deepanshusamota07", null, 2, null, "2026-12-21T05:30:28Z"], ["DualNode-Backup-Manager", "Shell", 6, null, "2026-12-24T16:29:15Z"], ["LineGuard", "Shell", 6, null, "2026-12-21T05:16:16Z"], ["LinkAudit", "Shell", 6, null, "2026-12-21T05:16:18Z"], ["RunGauge", "Shell", 6, null, "2026-12-21T05:16:18Z"], ["Scientific-Calculator-Python-", "HTML", 5, "This is about the scientific calculator made in python and the gui is made in html css.", "2026-01-01T05:49:16Z"], ["SpaceLens", "Shell", 7, null, "2026-12-21T05:16:16Z"], ["StreamStat", "Shell", 6, null, "2026-12-21T05:16:18Z"], ["SysPulse", "Shell", 8, null, "2026-12-20T22:45:26Z"]];
+</script>
+
+<script>
+'use strict';
+const $=s=>document.querySelector(s), canvas=$('canvas'), ctx=canvas.getContext('2d');
+const user='Deepanshusamota07', tau=2*Math.PI;
+const notes={
+ SysPulse:'Monitor Linux processes and restore verified snapshots.',
+ RunGauge:'Benchmark a command’s runtime, CPU and peak memory.',
+ LineGuard:'Find hidden whitespace and formatting defects.',
+ SpaceLens:'Compare apparent file sizes with allocated disk space.',
+ LinkAudit:'Locate dangling symlinks and resolution loops.',
+ StreamStat:'Measure latency percentiles and spot slow requests.',
+ 'DualNode-Backup-Manager':'Manage backups between two nodes.',
+ 'Scientific-Calculator-Python-':'A Python scientific calculator with a web interface.',
+ [user]:'My GitHub profile and the source of this constellation.'
+};
+const color=l=>({Shell:'#5ee9db',HTML:'#ffa479',Python:'#76b8ff',C:'#ffcf7e',JavaScript:'#c0a1ff'}[l]||'#e998dd');
+let repos=[],selected=0,w,h,cx,cy,scale,angle=0,tilt=.72,zoom=1,phase=0,points=[],drag;
+let paused=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const menu=$('select');
+function choose(i){
+ selected=(i+repos.length)%repos.length;
+ menu.selectedIndex=selected;
+ const [name,lang,n,desc]=repos[selected];
+ $('#number').textContent='PLANET '+String(selected+1).padStart(2,'0')+' / '+repos.length;
+ $('#meta').textContent='● '+(lang||'Other')+'   ·   '+n+' commits shown';
+ $('#meta').style.color=color(lang);
+ $('#description').textContent=notes[name]||desc||'Public GitHub repository';
+ $('#openRepo').href='https://github.com/'+user+'/'+encodeURIComponent(name);
+ draw();
+}
+const layout=["SysPulse","SpaceLens","DualNode-Backup-Manager","LineGuard","LinkAudit","RunGauge","StreamStat","Scientific-Calculator-Python-",user];
+function order(r){const i=layout.indexOf(r[0]);return i<0?layout.length:i}
+function populate(data,source){
+ const old=repos[selected]?.[0]||'SysPulse';
+ repos=data.slice().sort((a,b)=>order(a)-order(b)||a[0].localeCompare(b[0]));
+ menu.replaceChildren(...repos.map(r=>new Option(r[0],r[0])));
+ $('#count').textContent=repos.length+' planets · '+repos.reduce((s,r)=>s+r[2],0)+' commit stars';
+ $('#status').textContent=source;
+ $('#legend').replaceChildren(...Array.from(new Set(repos.map(r=>r[1])),l=>{
+  const el=document.createElement('div');el.style.color=color(l);el.textContent='● '+(l||'Other');return el;
+ }));
+ choose(Math.max(0,repos.findIndex(r=>r[0]===old)));
+}
+const bg=document.createElement('canvas');
+function resize(){
+ w=canvas.clientWidth;h=canvas.clientHeight;
+ const d=Math.min(devicePixelRatio,2);
+ canvas.width=w*d;canvas.height=h*d;ctx.setTransform(d,0,0,d,0,0);
+ const mobile=w<=760;
+ cx=w*(mobile?.5:.64);cy=mobile?(h-120)/2:h*.49;
+ scale=mobile?Math.min(w*.415,(h-415)*.55):Math.min((w-325)*.43,(h-175)*.59);
+ bg.width=w;bg.height=h;
+ const b=bg.getContext('2d');
+ let seed=1997;
+ const rand=()=> (seed=seed*16807%2147483647)/2147483647;
+ b.fillStyle='#040613';b.fillRect(0,0,w,h);
+ for(let i=0;i<150;i++){
+  const x=rand()*w,y=h*.88-x*.44+(rand()-.5)*h*.46;
+  const g=b.createRadialGradient(x,y,0,x,y,rand()*190+40);
+  g.addColorStop(0,i%3?'#7237cc12':'#236ad41b');g.addColorStop(1,'#09163000');
+  b.fillStyle=g;b.fillRect(x-240,y-240,480,480);
+ }
+ for(let i=0;i<w*h/420;i++){
+  b.fillStyle='rgba(200,215,255,'+rand()*.65+')';b.fillRect(rand()*w,rand()*h,rand()*1.6,1.3);
+ }
+ if(repos.length)draw();
+}
+function circle(x,y,r,fill,stroke){
+ ctx.beginPath();ctx.arc(x,y,r,0,tau);
+ if(fill){ctx.fillStyle=fill;ctx.fill()}
+ if(stroke){ctx.strokeStyle=stroke;ctx.stroke()}
+}
+function orb(x,y,r,c,sun){
+ const glow=ctx.createRadialGradient(x,y,r*.7,x,y,r*4);
+ glow.addColorStop(0,c+'66');glow.addColorStop(1,c+'00');circle(x,y,r*4,glow);
+ const g=ctx.createRadialGradient(x-r*.37,y-r*.4,0,x,y,r*1.1);
+ g.addColorStop(0,'#fff');g.addColorStop(.38,c);g.addColorStop(.91,sun?'#ff8648':'#09102a');g.addColorStop(1,c);
+ circle(x,y,r,g,c+'99');
+}
+function draw(){
+ ctx.drawImage(bg,0,0,w,h);
+ const size=scale*zoom,small=w<=760;
+ ctx.save();ctx.translate(cx,cy);ctx.rotate(-.21);
+ const project=(r,t)=>[r*Math.cos(t),r*Math.sin(t)*tilt];
+ points=repos.map(([name,lang,n],i)=>{
+  const radius=size*(.34+.66*((i+3)%repos.length)/Math.max(1,repos.length-1));
+  const t=angle+phase*(1.4-radius/size*.75)+i*tau/repos.length-.35;
+  const depth=radius*Math.sin(t)*Math.sqrt(1-tilt*tilt);
+  const perspective=1/(1-depth/(size*5));
+  const [x,y]=project(radius*perspective,t);
+  ctx.beginPath();for(let k=0;k<=120;k++){const a=tau*k/120; const d=radius*Math.sin(a)*Math.sqrt(1-tilt*tilt);ctx.lineTo(...project(radius/(1-d/(size*5)),a))}
+  ctx.strokeStyle=i===selected?'#a6bdf597':'#b8bcff32';ctx.stroke();
+  return {i,name,n,c:color(lang),x:cx+x*Math.cos(.21)+y*Math.sin(.21),y:cy+y*Math.cos(.21)-x*Math.sin(.21),r:(small?6:10)*(1+Math.sqrt(n)/3)*perspective*Math.sqrt(zoom)};
+ });
+ ctx.restore();
+ orb(cx,cy,Math.min(32,size*.115),'#ffcf78',true);
+ points.sort((a,b)=>(a.i===selected)-(b.i===selected)||a.y-b.y);
+ const labels=[];
+ for(const {x,y,r,c,i,n,name} of points){
+  const active=i===selected;
+  orb(x,y,r,c,false);
+  if(active)circle(x,y,r+5,null,'#fff');
+  let previous;
+  for(let j=0;j<n;j++){
+   const a=tau*j/n+phase*2+i, distance=r+10+5*Math.sin(j*17+i);
+   const X=x+Math.cos(a)*distance,Y=y+Math.sin(a)*distance;
+   if(previous){ctx.beginPath();ctx.moveTo(...previous);ctx.lineTo(X,Y);ctx.strokeStyle=c+'60';ctx.stroke()}
+   circle(X,Y,active?2:1.45,'#fff');previous=[X,Y];
+  }
+  if(!small||active)labels.unshift({x,y:y+r+29,name,active});
+ }
+ const taken=[];
+ for(const {x,y,name,active} of labels){
+  const label=name.replace('Scientific-Calculator-Python-','Calculator').replace('DualNode-Backup-Manager','DualNode').replace(user,'Profile');
+  ctx.font=(active?'bold ':'')+'13px system-ui';ctx.textAlign='center';
+  const len=ctx.measureText(label).width+16;
+  if(!active&&(taken.some(p=>Math.abs(p.x-x)<(p.len+len)/2&&Math.abs(p.y-y)<23)||points.some(p=>Math.abs(p.x-x)<len/2+p.r&&Math.abs(p.y-y)<p.r+11)))continue;
+  taken.push({x,y,len});ctx.fillStyle=active?'#e1d9ff':'#080c20dc';
+  ctx.beginPath();ctx.roundRect(x-len/2,y-15,len,22,6);ctx.fill();
+  ctx.fillStyle=active?'#17102c':'#e3eaff';ctx.fillText(label,x,y);
+ }
+}
+function motion(){ $('#motion').textContent=paused?'Play':'Pause' }
+$('#motion').onclick=()=>{paused=!paused;motion()};
+$('#guide').onclick=()=>$('dialog').showModal();
+$('#closeHelp').onclick=()=>$('dialog').close();
+menu.onchange=()=>choose(menu.selectedIndex);
+$('#prev').onclick=()=>choose(selected-1);
+$('#next').onclick=()=>choose(selected+1);
+onkeydown=e=>{if(e.target===menu||$('dialog').open)return;
+ if(e.key==='ArrowLeft')choose(selected-1);
+ if(e.key==='ArrowRight')choose(selected+1)};
+function magnify(f){zoom=Math.min(2.5,Math.max(.55,zoom*f));draw()}
+$('#plus').onclick=()=>magnify(1.18);$('#minus').onclick=()=>magnify(1/1.18);
+$('#reset').onclick=()=>{angle=phase=0;zoom=1;tilt=.72;draw()};
+canvas.onwheel=e=>{e.preventDefault();magnify(Math.exp(-e.deltaY*.001))};
+function hit(e){return points.slice().reverse().find(p=>Math.hypot(p.x-e.offsetX,p.y-e.offsetY)<Math.max(17,p.r+6))}
+canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,angle,tilt,hit(e)]};
+canvas.onpointermove=e=>{
+ if(!drag){canvas.style.cursor=hit(e)?'pointer':'grab';return}
+ angle=drag[2]+(e.clientX-drag[0])*.007;
+ tilt=Math.max(.18,Math.min(1,drag[3]+(e.clientY-drag[1])*.004));draw()
+};
+canvas.onpointerup=e=>{if(drag?.[4]&&Math.hypot(e.clientX-drag[0],e.clientY-drag[1])<7)choose(drag[4].i);drag=null};
+canvas.onpointercancel=()=>drag=null;
+onresize=resize;resize();motion();populate(snapshot,'Saved public GitHub snapshot');
+let last=0;
+function frame(now){
+ if(now-last>32){
+  if(!paused&&!drag&&!$('dialog').open){phase+=Math.min(60,now-last)*.000068;draw()}
+  last=now;
+ }
+ requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+// Query public endpoints only. Keep the last complete snapshot on API failures.
+async function refresh(){
+ const key='deepverse-v1';
+ try{
+  const saved=JSON.parse(localStorage.getItem(key));
+  if(saved?.rows?.length){
+   populate(saved.rows,'Cached · '+new Date(saved.time).toLocaleString());
+   if(Date.now()-saved.time<3600000)return;
+  }
+ }catch{}
+ async function get(path){
+  const res=await fetch('https://api.github.com/'+path,{signal:AbortSignal.timeout(10000)});
+  if(!res.ok)throw Error(res.status);
+  return res.json();
+ }
+ try{
+  const list=await get('users/'+user+'/repos?per_page=100&sort=pushed');
+  const rows=[];
+  for(const repo of list){
+   const prev=repos.find(r=>r[0]===repo.name&&r[4]===repo.pushed_at);
+   let n=prev?.[2];
+   if(n===undefined){
+    try{n=(await get('repos/'+user+'/'+repo.name+'/commits?per_page=100')).length}
+    catch(e){if(e.message==='409')n=0;else throw e}
+   }
+   rows.push([repo.name,repo.language,n,repo.description,repo.pushed_at]);
+  }
+  if(!rows.length)return;
+  populate(rows,'GitHub · refreshed '+new Date().toLocaleString());
+  localStorage.setItem(key,JSON.stringify({time:Date.now(),rows}));
+ }catch{ $('#status').textContent+=' · Live refresh unavailable' }
+}
+refresh();
+</script>
+
 </html>

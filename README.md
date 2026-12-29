@@ -4,7 +4,7 @@ I'm **Deepanshu**, a Computer Science and Engineering student at **Bennett Unive
 
 ### ✦ [Launch DeepVerse →](https://deepanshusamota07.github.io/Deepanshusamota07/)
 
-Explore my public repositories as planets. Drag to rotate the map, zoom in, and select a planet to see its commit stars and open the code.
+[DeepVerse source](docs/index.html) · Explore my public repositories as planets. Drag to rotate the map, zoom in, and select a planet to see its commit stars and open the code.
 
 [![Open DeepVerse, an interactive map of my GitHub projects](./deepverse.jpg)](https://deepanshusamota07.github.io/Deepanshusamota07/)
 
@@ -54,7 +54,7 @@ $ bin/syspulse --store /tmp/store --dry-run snapshot /home/dev/config
 Would archive /home/dev/config into /tmp/store
 ```
 
-[Explore SysPulse](https://github.com/Deepanshusamota07/SysPulse) · [Read the recovery code](https://github.com/Deepanshusamota07/SysPulse/blob/main/lib/snapshot.sh)
+[Explore SysPulse](https://github.com/Deepanshusamota07/SysPulse) · [Read the recovery code](https://github.com/Deepanshusamota07/SysPulse/blob/main/syspulse.sh)
 
 </details>
 
@@ -77,11 +77,12 @@ links=2 missing=1 loop_or_depth=1
 <summary>🟠 <strong>SpaceLens</strong> · See why a small file can use a whole disk block</summary>
 
 ```console
-$ bin/spacelens summary src
-files=1 logical=2044 allocated=4096 sparse_candidates=0
+$ mkdir sample && printf 'data' > sample/file
+$ bin/spacelens summary sample
+files=1 logical=4 allocated=4096 sparse_candidates=0
 ```
 
-[Explore SpaceLens](https://github.com/Deepanshusamota07/SpaceLens) · On this filesystem, 2,044 bytes of source code occupied 4,096 bytes on disk.
+[Explore SpaceLens](https://github.com/Deepanshusamota07/SpaceLens) · On this filesystem, 4 bytes of data occupied 4,096 bytes on disk.
 
 </details>
 
