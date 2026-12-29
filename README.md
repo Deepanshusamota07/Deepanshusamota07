@@ -2,6 +2,12 @@
 
 I'm **Deepanshu**, a Computer Science and Engineering student at **Bennett University**. I build Linux tools in Bash and C. My favorite bugs are the ones you can reproduce with a single command.
 
+### ✦ [Launch DeepVerse →](https://deepanshusamota07.github.io/Deepanshusamota07/)
+
+Explore my public repositories as planets. Drag to rotate the map, zoom in, and select a planet to see its commit stars and open the code.
+
+[![Open DeepVerse, an interactive map of my GitHub projects](./deepverse.jpg)](https://deepanshusamota07.github.io/Deepanshusamota07/)
+
 ### 🎯 Can you spot the slowdown?
 
 A server handles **100 requests**. 99 finish in **10 ms**. One takes **5,010 ms**.
