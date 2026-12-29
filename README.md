@@ -1,16 +1,16 @@
 ![Deepanshu Samota · Bennett University · Linux and Bash](./horizon.svg)
 
-I’m studying Computer Science and Engineering at **Bennett University**. I like making small things that save time, like a backup tool for two laptops. Sometimes I just want to turn my GitHub history into a game.
+I’m studying Computer Science and Engineering at **Bennett University**. I build Linux tools in Bash and turn my GitHub activity into little worlds you can explore.
 
-### [Play Night Pairs →](https://deepanshusamota07.github.io/Deepanshusamota07/play.html)
+### ✦ [Launch DeepVerse →](https://deepanshusamota07.github.io/Deepanshusamota07/)
 
-[![Night Pairs — a memory game with illustrated sky cards](./pairs.svg)](https://deepanshusamota07.github.io/Deepanshusamota07/play.html)
+[DeepVerse source](docs/index.html) · Explore my public repositories as planets. Drag to rotate the map, zoom in, and select a planet to see its commit stars and open the code.
 
-Each pair reveals a day from my contribution calendar. Can you find all six in **10 moves or fewer**?
+[![Open DeepVerse, an interactive map of my GitHub projects](./deepverse.jpg)](https://deepanshusamota07.github.io/Deepanshusamota07/)
 
-### [Explore DeepVerse →](https://deepanshusamota07.github.io/Deepanshusamota07/)
+### Contribution snake
 
-My projects are planets, and each little star around them is a commit. Spin the sky and pick a planet to see what I built.
+![A snake eating the green squares on my GitHub contribution calendar](./snake.svg)
 
 <details>
 <summary><strong>What else have I made?</strong></summary>
