@@ -221,6 +221,7 @@
 <rect class="day" x="853" y="70" width="14" height="14" rx="3" fill="#232e4a"/>
 <rect class="day" x="870" y="70" width="14" height="14" rx="3" fill="#232e4a"/>
 <rect class="day" x="887" y="70" width="14" height="14" rx="3" fill="#232e4a"/>
+<rect class="day" x="904" y="70" width="14" height="14" rx="3" fill="#232e4a"/>
 <rect class="day" x="20" y="87" width="14" height="14" rx="3" fill="#86f7ba" style="animation:eat10 14.174999999999999s linear infinite"/>
 <rect class="day" x="37" y="87" width="14" height="14" rx="3" fill="#232e4a"/>
 <rect class="day" x="54" y="87" width="14" height="14" rx="3" fill="#232e4a"/>
