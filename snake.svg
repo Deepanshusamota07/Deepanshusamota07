@@ -7,6 +7,7 @@
 @keyframes eat104{0%,77.778%{fill:#86f7ba}77.878%,96%{fill:#232e4a}100%{fill:#86f7ba}}
 @keyframes eat100{0%,74.815%{fill:#279d86}74.915%,96%{fill:#232e4a}100%{fill:#279d86}}
 @keyframes eat112{0%,83.704%{fill:#86f7ba}83.804%,96%{fill:#232e4a}100%{fill:#86f7ba}}
+@keyframes eat111{0%,82.963%{fill:#276662}83.063%,96%{fill:#232e4a}100%{fill:#276662}}
 @keyframes eat10{0%,8.148%{fill:#86f7ba}8.248%,96%{fill:#232e4a}100%{fill:#86f7ba}}
 @keyframes eat109{0%,81.481%{fill:#86f7ba}81.581%,96%{fill:#232e4a}100%{fill:#86f7ba}}
 </style>
@@ -221,7 +222,7 @@
 <rect class="day" x="853" y="70" width="14" height="14" rx="3" fill="#232e4a"/>
 <rect class="day" x="870" y="70" width="14" height="14" rx="3" fill="#232e4a"/>
 <rect class="day" x="887" y="70" width="14" height="14" rx="3" fill="#232e4a"/>
-<rect class="day" x="904" y="70" width="14" height="14" rx="3" fill="#232e4a"/>
+<rect class="day" x="904" y="70" width="14" height="14" rx="3" fill="#276662" style="animation:eat111 14.174999999999999s linear infinite"/>
 <rect class="day" x="20" y="87" width="14" height="14" rx="3" fill="#86f7ba" style="animation:eat10 14.174999999999999s linear infinite"/>
 <rect class="day" x="37" y="87" width="14" height="14" rx="3" fill="#232e4a"/>
 <rect class="day" x="54" y="87" width="14" height="14" rx="3" fill="#232e4a"/>
@@ -274,6 +275,7 @@
 <rect class="day" x="853" y="87" width="14" height="14" rx="3" fill="#232e4a"/>
 <rect class="day" x="870" y="87" width="14" height="14" rx="3" fill="#232e4a"/>
 <rect class="day" x="887" y="87" width="14" height="14" rx="3" fill="#86f7ba" style="animation:eat109 14.174999999999999s linear infinite"/>
+<rect class="day" x="904" y="87" width="14" height="14" rx="3" fill="#232e4a"/>
 <rect class="day" x="20" y="104" width="14" height="14" rx="3" fill="#232e4a"/>
 <rect class="day" x="37" y="104" width="14" height="14" rx="3" fill="#232e4a"/>
 <rect class="day" x="54" y="104" width="14" height="14" rx="3" fill="#232e4a"/>
